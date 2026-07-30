@@ -1,0 +1,50 @@
+{
+  "eval_cases": [
+    {
+      "eval_case_id": "greeting",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "Hello, what can you help me with?"}]
+      }
+    },
+    {
+      "eval_case_id": "compliance_audit_valid",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "Please audit this expense compliance: cardholder_id is EMP456, amount is $45.00, vendor is Office Depot, description is office supplies for team, receipt_attached is True, purchase_date is 2026-07-20, reconciliation_date is 2026-07-25, manager_approved is False."}]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [{"text": "COMPLIANT"}]
+        }
+      }
+    },
+    {
+      "eval_case_id": "compliance_audit_violation_limit",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "Please run a compliance audit for: cardholder_id is EMP789, amount is $2500.00, vendor is Home Depot, description is tools, receipt_attached is True, purchase_date is 2026-07-20, reconciliation_date is 2026-07-22, manager_approved is False."}]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [{"text": "Rule 4 Violation"}]
+        }
+      }
+    },
+    {
+      "eval_case_id": "preferred_supplier_lookup",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "Who is our preferred supplier for office supplies?"}]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [{"text": "Office Depot"}]
+        }
+      }
+    }
+  ]
+}

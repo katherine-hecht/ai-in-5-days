@@ -1,0 +1,704 @@
+{
+  "eval_cases": [
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "Hello, what can you help me with?"
+          }
+        ],
+        "role": "user"
+      },
+      "responses": [
+        {
+          "response": {
+            "parts": [
+              {
+                "text": "I can help verify expenses against corporate policies and find preferred suppliers for specific purchasing categories to maximize rebates.\n\nFor expense verification, I need details such as:\n- Cardholder ID\n- Amount\n- Vendor\n- Description of the expense\n- Whether a receipt is attached\n- Purchase date\n- Reconciliation date\n- Whether it was manager approved\n\nFor finding preferred suppliers, I need to know the purchasing category (e.g., 'Office Supplies', 'Software')."
+              }
+            ],
+            "role": "model"
+          }
+        }
+      ],
+      "eval_case_id": "greeting",
+      "agent_data": {
+        "agents": {
+          "root_agent": {
+            "agent_id": "root_agent",
+            "agent_type": "LlmAgent",
+            "description": "",
+            "instruction": "You are the Corporate Audit and Sourcing Assistant. You help verify expenses against policies and find the best supplier matches for purchasing rebates. Map user requests to the appropriate tools or sub-agents.",
+            "tools": [
+              {
+                "function_declarations": [
+                  {
+                    "description": "Specialized compliance validation tool. Validates an expense against corporate rules.\n\nArgs:\n    input_data: The structured expense transaction to audit.",
+                    "name": "audit_expense_transaction_compliance",
+                    "parameters": {
+                      "properties": {
+                        "input_data": {
+                          "properties": {
+                            "cardholder_id": {
+                              "type": "STRING"
+                            },
+                            "amount": {
+                              "type": "NUMBER"
+                            },
+                            "vendor": {
+                              "type": "STRING"
+                            },
+                            "description": {
+                              "type": "STRING"
+                            },
+                            "receipt_attached": {
+                              "type": "BOOLEAN"
+                            },
+                            "purchase_date": {
+                              "type": "STRING"
+                            },
+                            "reconciliation_date": {
+                              "type": "STRING"
+                            },
+                            "manager_approved": {
+                              "type": "BOOLEAN"
+                            }
+                          },
+                          "required": [
+                            "cardholder_id",
+                            "amount",
+                            "vendor",
+                            "description",
+                            "receipt_attached",
+                            "purchase_date",
+                            "reconciliation_date",
+                            "manager_approved"
+                          ],
+                          "type": "OBJECT"
+                        }
+                      },
+                      "required": [
+                        "input_data"
+                      ],
+                      "type": "OBJECT"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Specialized optimization tool. Matches category to preferred suppliers and calculates potential rebates.\n\nArgs:\n    input_data: Category to check.",
+                    "name": "match_preferred_contract_supplier",
+                    "parameters": {
+                      "properties": {
+                        "input_data": {
+                          "properties": {
+                            "category": {
+                              "type": "STRING"
+                            }
+                          },
+                          "required": [
+                            "category"
+                          ],
+                          "type": "OBJECT"
+                        }
+                      },
+                      "required": [
+                        "input_data"
+                      ],
+                      "type": "OBJECT"
+                    }
+                  }
+                ]
+              }
+            ],
+            "sub_agents": []
+          }
+        },
+        "turns": [
+          {
+            "turn_index": 0,
+            "turn_id": "turn_0",
+            "events": [
+              {
+                "author": "root_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "text": "I can help verify expenses against corporate policies and find preferred suppliers for specific purchasing categories to maximize rebates.\n\nFor expense verification, I need details such as:\n- Cardholder ID\n- Amount\n- Vendor\n- Description of the expense\n- Whether a receipt is attached\n- Purchase date\n- Reconciliation date\n- Whether it was manager approved\n\nFor finding preferred suppliers, I need to know the purchasing category (e.g., 'Office Supplies', 'Software')."
+                    }
+                  ],
+                  "role": "model"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "Please audit this expense compliance: cardholder_id is EMP456, amount is $45.00, vendor is Office Depot, description is office supplies for team, receipt_attached is True, purchase_date is 2026-07-20, reconciliation_date is 2026-07-25, manager_approved is False."
+          }
+        ],
+        "role": "user"
+      },
+      "responses": [
+        {
+          "response": {
+            "parts": [
+              {
+                "text": "This expense is compliant."
+              }
+            ],
+            "role": "model"
+          }
+        }
+      ],
+      "reference": {
+        "response": {
+          "parts": [
+            {
+              "text": "COMPLIANT"
+            }
+          ],
+          "role": "model"
+        }
+      },
+      "eval_case_id": "compliance_audit_valid",
+      "agent_data": {
+        "agents": {
+          "root_agent": {
+            "agent_id": "root_agent",
+            "agent_type": "LlmAgent",
+            "description": "",
+            "instruction": "You are the Corporate Audit and Sourcing Assistant. You help verify expenses against policies and find the best supplier matches for purchasing rebates. Map user requests to the appropriate tools or sub-agents.",
+            "tools": [
+              {
+                "function_declarations": [
+                  {
+                    "description": "Specialized compliance validation tool. Validates an expense against corporate rules.\n\nArgs:\n    input_data: The structured expense transaction to audit.",
+                    "name": "audit_expense_transaction_compliance",
+                    "parameters": {
+                      "properties": {
+                        "input_data": {
+                          "properties": {
+                            "cardholder_id": {
+                              "type": "STRING"
+                            },
+                            "amount": {
+                              "type": "NUMBER"
+                            },
+                            "vendor": {
+                              "type": "STRING"
+                            },
+                            "description": {
+                              "type": "STRING"
+                            },
+                            "receipt_attached": {
+                              "type": "BOOLEAN"
+                            },
+                            "purchase_date": {
+                              "type": "STRING"
+                            },
+                            "reconciliation_date": {
+                              "type": "STRING"
+                            },
+                            "manager_approved": {
+                              "type": "BOOLEAN"
+                            }
+                          },
+                          "required": [
+                            "cardholder_id",
+                            "amount",
+                            "vendor",
+                            "description",
+                            "receipt_attached",
+                            "purchase_date",
+                            "reconciliation_date",
+                            "manager_approved"
+                          ],
+                          "type": "OBJECT"
+                        }
+                      },
+                      "required": [
+                        "input_data"
+                      ],
+                      "type": "OBJECT"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Specialized optimization tool. Matches category to preferred suppliers and calculates potential rebates.\n\nArgs:\n    input_data: Category to check.",
+                    "name": "match_preferred_contract_supplier",
+                    "parameters": {
+                      "properties": {
+                        "input_data": {
+                          "properties": {
+                            "category": {
+                              "type": "STRING"
+                            }
+                          },
+                          "required": [
+                            "category"
+                          ],
+                          "type": "OBJECT"
+                        }
+                      },
+                      "required": [
+                        "input_data"
+                      ],
+                      "type": "OBJECT"
+                    }
+                  }
+                ]
+              }
+            ],
+            "sub_agents": []
+          }
+        },
+        "turns": [
+          {
+            "turn_index": 0,
+            "turn_id": "turn_0",
+            "events": [
+              {
+                "author": "root_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-60e5f0bc-9aab-466b-bd1e-bc20c8f00d94",
+                        "args": {
+                          "input_data": {
+                            "reconciliation_date": "2026-07-25",
+                            "manager_approved": false,
+                            "purchase_date": "2026-07-20",
+                            "amount": 45,
+                            "receipt_attached": true,
+                            "vendor": "Office Depot",
+                            "description": "office supplies for team",
+                            "cardholder_id": "EMP456"
+                          }
+                        },
+                        "name": "audit_expense_transaction_compliance"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                }
+              },
+              {
+                "author": "root_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-60e5f0bc-9aab-466b-bd1e-bc20c8f00d94",
+                        "name": "audit_expense_transaction_compliance",
+                        "response": {
+                          "result": "COMPLIANT"
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              },
+              {
+                "author": "root_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "text": "This expense is compliant."
+                    }
+                  ],
+                  "role": "model"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "Please run a compliance audit for: cardholder_id is EMP789, amount is $2500.00, vendor is Home Depot, description is tools, receipt_attached is True, purchase_date is 2026-07-20, reconciliation_date is 2026-07-22, manager_approved is False."
+          }
+        ],
+        "role": "user"
+      },
+      "responses": [
+        {
+          "response": {
+            "parts": [
+              {
+                "text": "I have completed the compliance audit. The transaction for cardholder EMP789 with vendor Home Depot for $2500.00 has two violations:\n\n1.  **Rule 4 Violation**: The single transaction exceeds the $2,000.00 limit.\n2.  **Rule 10 Violation**: Manager approval was not documented for spend over $1,000."
+              }
+            ],
+            "role": "model"
+          }
+        }
+      ],
+      "reference": {
+        "response": {
+          "parts": [
+            {
+              "text": "Rule 4 Violation"
+            }
+          ],
+          "role": "model"
+        }
+      },
+      "eval_case_id": "compliance_audit_violation_limit",
+      "agent_data": {
+        "agents": {
+          "root_agent": {
+            "agent_id": "root_agent",
+            "agent_type": "LlmAgent",
+            "description": "",
+            "instruction": "You are the Corporate Audit and Sourcing Assistant. You help verify expenses against policies and find the best supplier matches for purchasing rebates. Map user requests to the appropriate tools or sub-agents.",
+            "tools": [
+              {
+                "function_declarations": [
+                  {
+                    "description": "Specialized compliance validation tool. Validates an expense against corporate rules.\n\nArgs:\n    input_data: The structured expense transaction to audit.",
+                    "name": "audit_expense_transaction_compliance",
+                    "parameters": {
+                      "properties": {
+                        "input_data": {
+                          "properties": {
+                            "cardholder_id": {
+                              "type": "STRING"
+                            },
+                            "amount": {
+                              "type": "NUMBER"
+                            },
+                            "vendor": {
+                              "type": "STRING"
+                            },
+                            "description": {
+                              "type": "STRING"
+                            },
+                            "receipt_attached": {
+                              "type": "BOOLEAN"
+                            },
+                            "purchase_date": {
+                              "type": "STRING"
+                            },
+                            "reconciliation_date": {
+                              "type": "STRING"
+                            },
+                            "manager_approved": {
+                              "type": "BOOLEAN"
+                            }
+                          },
+                          "required": [
+                            "cardholder_id",
+                            "amount",
+                            "vendor",
+                            "description",
+                            "receipt_attached",
+                            "purchase_date",
+                            "reconciliation_date",
+                            "manager_approved"
+                          ],
+                          "type": "OBJECT"
+                        }
+                      },
+                      "required": [
+                        "input_data"
+                      ],
+                      "type": "OBJECT"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Specialized optimization tool. Matches category to preferred suppliers and calculates potential rebates.\n\nArgs:\n    input_data: Category to check.",
+                    "name": "match_preferred_contract_supplier",
+                    "parameters": {
+                      "properties": {
+                        "input_data": {
+                          "properties": {
+                            "category": {
+                              "type": "STRING"
+                            }
+                          },
+                          "required": [
+                            "category"
+                          ],
+                          "type": "OBJECT"
+                        }
+                      },
+                      "required": [
+                        "input_data"
+                      ],
+                      "type": "OBJECT"
+                    }
+                  }
+                ]
+              }
+            ],
+            "sub_agents": []
+          }
+        },
+        "turns": [
+          {
+            "turn_index": 0,
+            "turn_id": "turn_0",
+            "events": [
+              {
+                "author": "root_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-bf137f91-4a82-4ef8-9569-7e07b67e18fe",
+                        "args": {
+                          "input_data": {
+                            "reconciliation_date": "2026-07-22",
+                            "purchase_date": "2026-07-20",
+                            "description": "tools",
+                            "vendor": "Home Depot",
+                            "cardholder_id": "EMP789",
+                            "receipt_attached": true,
+                            "manager_approved": false,
+                            "amount": 2500
+                          }
+                        },
+                        "name": "audit_expense_transaction_compliance"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                }
+              },
+              {
+                "author": "root_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-bf137f91-4a82-4ef8-9569-7e07b67e18fe",
+                        "name": "audit_expense_transaction_compliance",
+                        "response": {
+                          "result": "Rule 4 Violation: Single transaction exceeds the $2,000.00 limit.; Rule 10 Violation: Manager approval was not documented for spend > $1,000."
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              },
+              {
+                "author": "root_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "text": "I have completed the compliance audit. The transaction for cardholder EMP789 with vendor Home Depot for $2500.00 has two violations:\n\n1.  **Rule 4 Violation**: The single transaction exceeds the $2,000.00 limit.\n2.  **Rule 10 Violation**: Manager approval was not documented for spend over $1,000."
+                    }
+                  ],
+                  "role": "model"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "prompt": {
+        "parts": [
+          {
+            "text": "Who is our preferred supplier for office supplies?"
+          }
+        ],
+        "role": "user"
+      },
+      "responses": [
+        {
+          "response": {
+            "parts": [
+              {
+                "text": "Our preferred supplier for Office Supplies is Office Depot, and they offer a 5.0% volume rebate."
+              }
+            ],
+            "role": "model"
+          }
+        }
+      ],
+      "reference": {
+        "response": {
+          "parts": [
+            {
+              "text": "Office Depot"
+            }
+          ],
+          "role": "model"
+        }
+      },
+      "eval_case_id": "preferred_supplier_lookup",
+      "agent_data": {
+        "agents": {
+          "root_agent": {
+            "agent_id": "root_agent",
+            "agent_type": "LlmAgent",
+            "description": "",
+            "instruction": "You are the Corporate Audit and Sourcing Assistant. You help verify expenses against policies and find the best supplier matches for purchasing rebates. Map user requests to the appropriate tools or sub-agents.",
+            "tools": [
+              {
+                "function_declarations": [
+                  {
+                    "description": "Specialized compliance validation tool. Validates an expense against corporate rules.\n\nArgs:\n    input_data: The structured expense transaction to audit.",
+                    "name": "audit_expense_transaction_compliance",
+                    "parameters": {
+                      "properties": {
+                        "input_data": {
+                          "properties": {
+                            "cardholder_id": {
+                              "type": "STRING"
+                            },
+                            "amount": {
+                              "type": "NUMBER"
+                            },
+                            "vendor": {
+                              "type": "STRING"
+                            },
+                            "description": {
+                              "type": "STRING"
+                            },
+                            "receipt_attached": {
+                              "type": "BOOLEAN"
+                            },
+                            "purchase_date": {
+                              "type": "STRING"
+                            },
+                            "reconciliation_date": {
+                              "type": "STRING"
+                            },
+                            "manager_approved": {
+                              "type": "BOOLEAN"
+                            }
+                          },
+                          "required": [
+                            "cardholder_id",
+                            "amount",
+                            "vendor",
+                            "description",
+                            "receipt_attached",
+                            "purchase_date",
+                            "reconciliation_date",
+                            "manager_approved"
+                          ],
+                          "type": "OBJECT"
+                        }
+                      },
+                      "required": [
+                        "input_data"
+                      ],
+                      "type": "OBJECT"
+                    }
+                  }
+                ]
+              },
+              {
+                "function_declarations": [
+                  {
+                    "description": "Specialized optimization tool. Matches category to preferred suppliers and calculates potential rebates.\n\nArgs:\n    input_data: Category to check.",
+                    "name": "match_preferred_contract_supplier",
+                    "parameters": {
+                      "properties": {
+                        "input_data": {
+                          "properties": {
+                            "category": {
+                              "type": "STRING"
+                            }
+                          },
+                          "required": [
+                            "category"
+                          ],
+                          "type": "OBJECT"
+                        }
+                      },
+                      "required": [
+                        "input_data"
+                      ],
+                      "type": "OBJECT"
+                    }
+                  }
+                ]
+              }
+            ],
+            "sub_agents": []
+          }
+        },
+        "turns": [
+          {
+            "turn_index": 0,
+            "turn_id": "turn_0",
+            "events": [
+              {
+                "author": "root_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-0aa90b6f-d3c3-43ab-96f1-549edd9a79d9",
+                        "args": {
+                          "input_data": {
+                            "category": "Office Supplies"
+                          }
+                        },
+                        "name": "match_preferred_contract_supplier"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                }
+              },
+              {
+                "author": "root_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-0aa90b6f-d3c3-43ab-96f1-549edd9a79d9",
+                        "name": "match_preferred_contract_supplier",
+                        "response": {
+                          "result": "Match found: 'Office Depot' is the preferred supplier for 'Office Supplies' offering a 5.0% volume rebate."
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              },
+              {
+                "author": "root_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "text": "Our preferred supplier for Office Supplies is Office Depot, and they offer a 5.0% volume rebate."
+                    }
+                  ],
+                  "role": "model"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
